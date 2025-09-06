@@ -1,0 +1,10 @@
+#!/usr/bin/env -S bash
+
+set -e
+
+URLS="$(cat files/youtube-urls.txt)"
+for URL in $URLS;
+do
+    echo "=== $URL"
+    yt-dlp -S 'res,ext:mp4:m4a' --recode mp4 --paths files/videos "$URL"
+done

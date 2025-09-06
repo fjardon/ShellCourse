@@ -1,0 +1,4 @@
+#!/usr/bin/env -S bash
+
+curl -o files/handmade-hero-index.html 'https://guide.handmadehero.org/'
+

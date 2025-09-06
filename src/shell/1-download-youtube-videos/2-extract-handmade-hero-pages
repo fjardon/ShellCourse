@@ -1,0 +1,4 @@
+#!/usr/bin/env -S bash
+
+grep  'a href="https://guide.handmadehero.org/' files/handmade-hero-index.html \
+    | sed -E -e 's/.*href="//g' -e 's/">.*//g' > files/handmade-hero-pages.txt

@@ -1,0 +1,19 @@
+#!/usr/bin/env -S bash
+
+PAGES="$(cat files/handmade-hero-pages.txt)"
+
+I=0
+for URL in $PAGES;
+do
+    I="$(expr $I '+' '1')"
+
+    FILENAME="files/pages/page-$I.html"
+
+    if [ -f "$FILENAME" ]; then
+	echo "File is already downloaded."
+    else
+        echo "Downloading: $URL -> $FILENAME..."
+        curl -o "$FILENAME" "$URL"
+        sleep 3
+    fi
+done

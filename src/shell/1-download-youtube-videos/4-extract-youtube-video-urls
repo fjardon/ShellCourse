@@ -1,0 +1,6 @@
+#!/usr/bin/env -S bash
+
+for FILE in files/pages/*;
+do
+    grep '<div class="video_container"' "$FILE" | sed -E -e 's@^.* data-videoId="@https://www.youtube.com/watch?v=@g' -e 's@"></div>.*$@@g' >> files/youtube-urls.txt
+done
